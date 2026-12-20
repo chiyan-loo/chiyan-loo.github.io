@@ -42,6 +42,29 @@ const md = new MarkdownIt({
     permalink: anchor.permalink.linkInsideHeader({ symbol: "#", placement: "after", ariaHidden: true }),
   });
 
+// Renders markdown and collects the h2/h3 headings (with the ids markdown-it-anchor gave them)
+// for the post's table of contents.
+function renderWithToc(content) {
+  const env = {};
+  const tokens = md.parse(content, env);
+  const toc = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type !== "heading_open" || (t.tag !== "h2" && t.tag !== "h3")) continue;
+    const id = t.attrGet("id");
+    if (!id) continue;
+    let text = "";
+    let inAnchor = false;
+    for (const c of tokens[i + 1].children || []) {
+      if (c.type === "link_open" && (c.attrGet("class") || "").includes("header-anchor")) inAnchor = true;
+      else if (c.type === "link_close" && inAnchor) inAnchor = false;
+      else if (!inAnchor && (c.type === "text" || c.type === "code_inline")) text += c.content;
+    }
+    toc.push({ level: Number(t.tag.slice(1)), id, text: text.trim() });
+  }
+  return { body: md.renderer.render(tokens, md.options, env), toc };
+}
+
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
 function parseDate(value, file) {
@@ -88,11 +111,12 @@ function build() {
     const slug = data.slug || file.replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
     const title = data.draft ? `[draft] ${data.title}` : data.title;
 
+    const { body, toc } = renderWithToc(content);
     const out = path.join(BLOG, slug, "index.html");
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(
       out,
-      postPage({ header, title, description: data.description, dateISO: date.iso, dateLabel: date.label, body: md.render(content), source: rel }),
+      postPage({ header, title, description: data.description, dateISO: date.iso, dateLabel: date.label, body, toc: data.toc === false ? [] : toc, source: rel }),
     );
     posts.push({ slug, title, dateISO: date.iso, dateLabel: date.label });
   }

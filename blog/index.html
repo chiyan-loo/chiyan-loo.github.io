@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <title>blog — chiyan loo</title>
   <meta name="description" content="chiyan loo's blog — documenting my learning." />
@@ -17,47 +17,47 @@
   </script>
   <style>
     :root {
-      --bg: #0c0c0c;
-      --fg: #ececec;
-      --muted: #8a8a8a;
-      --faint: #5e5e5e;
-      --rule: #232323;
-      --rule-strong: #3a3a3a;
+      --bg: #1a1a19;
+      --fg: #ededeb;
+      --muted: #9a9893;
+      --faint: #64625e;
+      --rule: #2c2c2a;
+      --rule-strong: #474643;
       --accent: #7dd3a8;
       --font: "Newsreader", Georgia, "Times New Roman", serif;
       --ease: cubic-bezier(.4, 0, .2, 1);
-      --glow-1: rgba(255, 170, 90, .13);
-      --glow-2: rgba(222, 126, 64, .08);
+      --glow-1: rgba(255, 255, 255, .03);
+      --glow-2: rgba(255, 255, 255, .015);
       --show-sun: block;
       --show-moon: none;
       color-scheme: dark;
     }
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]) {
-        --bg: #f6f4ef;
-        --fg: #1b1b1b;
-        --muted: #6a6a6a;
-        --faint: #9a9792;
-        --rule: #e3e0d9;
-        --rule-strong: #c6c2b9;
+        --bg: #ffffff;
+        --fg: #282828;
+        --muted: #676767;
+        --faint: #969696;
+        --rule: #e6e6e4;
+        --rule-strong: #c8c8c5;
         --accent: #2f8a5f;
-        --glow-1: rgba(240, 140, 60, .16);
-        --glow-2: rgba(222, 110, 50, .08);
+        --glow-1: rgba(40, 40, 40, .035);
+        --glow-2: rgba(40, 40, 40, .02);
         --show-sun: none;
         --show-moon: block;
         color-scheme: light;
       }
     }
     :root[data-theme="light"] {
-      --bg: #f6f4ef;
-      --fg: #1b1b1b;
-      --muted: #6a6a6a;
-      --faint: #9a9792;
-      --rule: #e3e0d9;
-      --rule-strong: #c6c2b9;
+      --bg: #ffffff;
+      --fg: #282828;
+      --muted: #676767;
+      --faint: #969696;
+      --rule: #e6e6e4;
+      --rule-strong: #c8c8c5;
       --accent: #2f8a5f;
-      --glow-1: rgba(240, 140, 60, .16);
-      --glow-2: rgba(222, 110, 50, .08);
+      --glow-1: rgba(40, 40, 40, .035);
+      --glow-2: rgba(40, 40, 40, .02);
       --show-sun: none;
       --show-moon: block;
       color-scheme: light;
@@ -200,6 +200,7 @@
     <!-- the list below is generated from posts/*.md by `npm run build`; don't edit between the markers -->
     <ul class="posts">
       <!-- posts:start -->
+      <li><a href="/blog/why-frontier-labs-ship-mopd-not-opsd/"><span>Why Frontier Labs Ship MOPD and Not OPSD: The Failing Points of Self-distillation</span><time datetime="2026-12-20">dec 20, 2026</time></a></li>
       <li><a href="/blog/understanding PPO and GRPO/"><span>Understanding PPO and GRPO</span><time datetime="2026-11-06">nov 6, 2026</time></a></li>
       <!-- posts:end -->
     </ul>
