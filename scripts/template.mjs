@@ -160,6 +160,7 @@ ${body}
       });
     })();
   </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8d55351b16b04044b179f3d8c1607729"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;

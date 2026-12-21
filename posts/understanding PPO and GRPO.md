@@ -41,6 +41,8 @@ where $\pi_\theta$ is the current updating policy, $\pi_{\theta_{\text{old}}}$ i
 
 This ratio shows how far the new policy has changed and in which direction. For example, a ratio of 1 would mean that the probability distributions haven't changed. A ratio of 0.7 would mean that probability has decreased by 30%, and a ratio of 1.3 would mean a 30% increase in probability.
 
+The ratio is there because PPO reuses each batch of responses for several gradient steps. Once $\pi_\theta$ is updated, the batch no longer comes from the policy being trained, so the ratio reweights each action (importance sampling) to correct for that. Actions the current policy now favors more than the old one get weighted up, and actions it favors less get weighted down. This lets PPO get several updates out of each batch.
+
 ### Clipped surrogate objective
 
 Now that we have an advantage that tells us what change is desirable and a probability ratio that tells us how much the policy has changed, we can use them in the surrogate objective that TRPO maximizes:
